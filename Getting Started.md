@@ -11,9 +11,8 @@ Then open a terminal window and cd into the tinyg-testing-framework/ directory
 `cd tinyg-testing-framework/`
 
 At the terminal run **(TBD)**
+`sudo npm install -g grunt-cli`
 `npm install`
-`sudo npm install -g`
-`sudo npm install grunt -g`
 
 This will get everything you need now to run the test files.
 
