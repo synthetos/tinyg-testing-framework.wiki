@@ -1,6 +1,6 @@
 Running npm install from the root directory looks like this. Note the 2 warnings at the top:
 
-
+<pre>
 macintosh-3:tinyg-testing-framework alden$ npm install
 npm WARN package.json tinyg-testing-framework@0.1.0 No repository field.
 npm WARN deprecated deflate-crc32-stream@0.1.2: module has been merged into crc32-stream
@@ -195,3 +195,4 @@ serialport@1.4.9 node_modules/serialport
 ├── async@0.9.0
 └── optimist@0.6.1 (wordwrap@0.0.2, minimist@0.0.10)
 macintosh-3:tinyg-testing-framework alden$ 
+</pre>
