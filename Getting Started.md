@@ -1,4 +1,4 @@
-Installation:
+Installation
 ===
 Install nodeJS from here: http://nodejs.org/download/
 
