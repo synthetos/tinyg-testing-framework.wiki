@@ -1,5 +1,7 @@
 Installation
 ===
+These are instructions for OSX Yosemite. Please don;t try this on anything else.
+
 Install nodeJS from here: http://nodejs.org/download/
 
 Once its all downloaded and installed clone this repo like normal.
