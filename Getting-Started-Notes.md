@@ -1,1 +1,4 @@
-Most of what you need is in the [readme](https://github.com/synthetos/tinyg-testing-framework#tinyg-testing-framework). Here are some other things that may be useful
+DON'T USE THE [README](https://github.com/synthetos/tinyg-testing-framework#tinyg-testing-framework). Do this instead. 
+
+
+sudo npm install grunt -g
