@@ -1,1 +1,1 @@
-Most of what you need is in the [readme](#tinyg-testing-framework). Here are some other things that may be useful
+Most of what you need is in the [readme](https://github.com/synthetos/tinyg-testing-framework#tinyg-testing-framework). Here are some other things that may be useful
