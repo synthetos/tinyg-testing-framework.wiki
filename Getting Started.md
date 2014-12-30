@@ -1,16 +1,16 @@
-DON'T USE THE [README](https://github.com/synthetos/tinyg-testing-framework#tinyg-testing-framework). Do this instead. 
-
 Installation:
+===
 Install nodeJS from here: http://nodejs.org/download/
 
 Once its all downloaded and installed clone this repo like normal.
 `git clone https://github.com/synthetos/tinyg-testing-framework.git`
 
-Then cd into the tinyg-testing-framework/ directory
+Then open a terminal window and cd into the tinyg-testing-framework/ directory
 `cd tinyg-testing-framework/`
 
-Then at the terminal run:
+At the terminal run **(TBD)**
 `npm install`
+`sudo npm install -g`
 `sudo npm install grunt -g`
 
 This will get everything you need now to run the test files.
