@@ -1,25 +1,23 @@
 Installation
 ===
-These are instructions for OSX Yosemite. Please don;t try this on anything else.
+These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. Please don't try this on anything else.
 
-Install nodeJS from here: http://nodejs.org/download/
+* Install nodeJS from here: http://nodejs.org/download/
 
-Once its all downloaded and installed clone this repo like normal.
+* Once its all downloaded and installed clone this repo like normal.
 `git clone https://github.com/synthetos/tinyg-testing-framework.git`
 
-Then open a terminal window and cd into the tinyg-testing-framework/ directory
-`cd tinyg-testing-framework/`
+* Open a terminal window and cd into the tinyg-testing-framework/ directory `cd tinyg-testing-framework/`
 
-At the terminal run **(TBD)**
-`sudo npm install -g grunt-cli`
-`npm install`
+* At the terminal run `npm install`
 
 This will get everything you need now to run the test files.
 
 After that is complete you should be able to run grunt at the command line and it will attempt to run the test in the `spec/core` folder.
 
-Now run the test:
+* Now run the test:
 `grunt --grep @v8`  
+
 The tag v8 is described below.  Just know now that by running `grunt`, grunt looks at the `Gruntfile.js` then looks for the default task (which is mochaTest right now) and runs it.  We will add more specific files and tests as time goes on.
 
 Tags
