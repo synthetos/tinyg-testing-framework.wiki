@@ -4,12 +4,14 @@ These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. Plea
 
 * Install nodeJS from here: http://nodejs.org/download/
 
-* Once its all downloaded and installed clone this repo like normal.
+* Once its all downloaded and installed clone this repo like normal.<br>
 `git clone https://github.com/synthetos/tinyg-testing-framework.git`
 
-* Open a terminal window and cd into the tinyg-testing-framework/ directory `cd tinyg-testing-framework/`
+* Open a terminal window and cd into the tinyg-testing-framework/ directory <br>
+`cd tinyg-testing-framework/`
 
-* At the terminal run `npm install`
+* At the terminal run <br>
+`npm install`
 
 This will get everything you need now to run the test files.
 
