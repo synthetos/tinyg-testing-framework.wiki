@@ -9,6 +9,7 @@ Dev Tools
 * https://github.com/adobe/brackets
 * https://github.com/adobe/brackets/wiki/How-to-Use-Brackets
 * https://github.com/shumpei/brackets-formatter-extension
+* npm search
 
 Some More Tutorials and Examples
 * https://www.youtube.com/watch?v=JZmL1Rihpt8  (good video introducing Mocha/should)
