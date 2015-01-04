@@ -10,6 +10,7 @@ Dev Tools
 * https://github.com/adobe/brackets/wiki/How-to-Use-Brackets
 
 Some More Tutorials and Examples
+* https://www.youtube.com/watch?v=JZmL1Rihpt8  (good video introducing Mocha/should)
 * http://howtonode.org/hello-node
 * http://code.tutsplus.com/tutorials/testing-in-nodejs--net-35018
 * https://github.com/amirrajan/nodejs-against-humanity
