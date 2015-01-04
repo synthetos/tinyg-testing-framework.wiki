@@ -16,6 +16,9 @@ Some More Tutorials and Examples
 * http://code.tutsplus.com/tutorials/testing-in-nodejs--net-35018
 * https://github.com/amirrajan/nodejs-against-humanity
 
+npm install sleep
+npm install --save sleep
+
 Open Questions
 * How do you (or can you?) start the grunt runner from within bracket - or do you have to go to a term window to do this?
 
