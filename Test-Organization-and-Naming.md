@@ -5,9 +5,9 @@
 
 * Tests are organized in *suites*. Suites may run multiple tests to validate a single feature or multiple features with similar functionality. For example, a homing suite may run multiple happy-path and exception tests on that one feature. A configuration test may validate reading and writing a range of configuration values.
 
-* Test setup (preconditions) can be defined at the suite level and at the individual test level. Test setup usually includes bringing up a serial link to the UUT or validating that it already has a functioning link, and loading configuration values and Gcode initial conditions to ensure that the test always starts from the same state.
-
 * One cardinal rule in testing is that tests should not rely on the exit state of the previous test(s). This rule may be bent a bit within a suite, but should never be broken across suites.
+
+* Test setup (preconditions) can be defined at the suite level and at the individual test level. Test setup usually includes bringing up a serial link to the UUT or validating that it already has a functioning link, and loading configuration values and Gcode initial conditions to ensure that the test always starts from the same state.
 
 * In general there is only one javascript file for each suite (although there may be children). Each javascript file has a companion JSON file that contains most of its parameters (although there may be children). This is an effort to make the test structure more declarative and less script-oriented. This provides more flexibility for users without javascript knowledge, and makes for easier test maintenance.
 
