@@ -12,4 +12,4 @@
 * In general there is only one javascript file for each suite (although there may be children). Each javascript file has a companion JSON file that contains most of its parameters (although there may be children). This is an effort to make the test structure more declarative and less script-oriented. This provides more flexibility for users without javascript knowledge, and makes for easier test maintenance.
 
 ##Test Organization and Naming Conventions  
-Test organization is enforced in part by naming, as the test runner (Grunt/Mocha) parses directory structures with wildcards. So the naming can affect the order in which the test suites execute. While this should not affect state, it does have an impact on where tests can bail, and thus affects overall test times.
+Test organization is enforced in part by naming, as the test runner (Grunt/Mocha) reads and sorts test directories and the file within them. So the naming can affect the order in which the test suites execute. While this should not affect state, it does have an impact on where tests can bail, and thus affects overall test times.
