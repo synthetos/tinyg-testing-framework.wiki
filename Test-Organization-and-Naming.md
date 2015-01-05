@@ -5,7 +5,7 @@
 
 * Tests are organized in *suites*. Suites may run multiple tests to validate a single feature or multiple features with similar functionality. For example, a homing suite may run multiple happy-path and exception tests on that one feature. A configuration test may validate reading and writing a range of configuration values.
 
-* One cardinal rule in testing is that tests should not rely on the exit state of the previous test(s). This rule may be bent within a suite, but should never be broken across suites. One bend is that any given test should attempt to restore the UUT to its 'before' state so we can avoid time consuming total resets for each test.
+* One rule in testing is that tests should not rely on the exit state of the previous test(s). This rule may be bent within a suite, but should never be broken across suites. One bend is that any given test should attempt to restore the UUT to its 'before' state so we can avoid time consuming total resets for each test.
 
 * Test setup (preconditions, aka 'before') can be defined at the suite level and at the individual test level. Test setup usually includes bringing up a serial link to the UUT or validating that it already has a functioning link, and loading configuration values and Gcode initial conditions to ensure that the test always starts from the same state.
 
