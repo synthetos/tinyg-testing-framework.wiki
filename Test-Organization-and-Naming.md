@@ -12,4 +12,12 @@
 * In general there is only one javascript file for each suite (although there may be children). Each javascript file has a companion JSON file that contains most of its parameters (although there may be children). This is an effort to make the test structure more declarative and less script-oriented. This provides more flexibility for users without javascript knowledge, and makes for easier test maintenance.
 
 ##Test Organization and Naming Conventions  
-Test organization is enforced in part by naming, as the test runner (Grunt/Mocha) reads and sorts test directories and the file within them. So the naming can affect the order in which the test suites execute. While this should not affect state, it does have an impact on where tests can bail, and thus affects overall test times.
+* Test organization is enforced in part by naming, as the test runner (Grunt/Mocha) reads and sorts test directories and the file within them. So the naming can affect the order in which the test suites execute. While this should not affect state, it does have an impact on where tests can bail, and thus affects overall test times.
+
+* Tests are organized in levels:
+
+  * L01 - Detached tests - tests designed to run on a board and require no physical devices such as motors, switches, LEDs, or other sensors or actuators. Many of these tests may also run in simulation.
+
+  * L02 - Board tests - tests designed to run on a board with physical devices such as motors, switches, LEDs, or other sensors or actuators. Tests in this level may be further specified by what hardware is present.
+
+  * L03 - Machine tests - tests designed to run on specific machine hardware. Tests in this level may be further specified by the machine type, specific machine or model, and the physical configuration of the machine.
