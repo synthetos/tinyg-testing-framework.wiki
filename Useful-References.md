@@ -3,13 +3,13 @@ Packages Used By the Tester
 * http://chaijs.com/
 * http://gruntjs.com/
 * https://www.npmjs.com/package/should
-* https://github.com/shouldjs/should.js
+  * https://github.com/shouldjs/should.js
 
 Brackets (Javascript IDE)
 * http://brackets.io/
-* https://github.com/adobe/brackets
-* https://github.com/adobe/brackets/wiki/How-to-Use-Brackets
-* Install Beautify using the File/Extensions Manager menu selection
+  * https://github.com/adobe/brackets
+  * https://github.com/adobe/brackets/wiki/How-to-Use-Brackets
+  * Install Beautify using the File/Extensions Manager menu selection
 
 JSON
 * http://www.json.org/
