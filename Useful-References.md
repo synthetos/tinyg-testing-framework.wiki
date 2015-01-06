@@ -1,14 +1,17 @@
-Packages Used
+Packages Used By the Tester
 * http://mochajs.org/
+* http://chaijs.com/
 * http://gruntjs.com/
 * https://www.npmjs.com/package/should
 * https://github.com/shouldjs/should.js
 
-Dev Tools & References
+Brackets (Javascript IDE)
 * http://brackets.io/
 * https://github.com/adobe/brackets
 * https://github.com/adobe/brackets/wiki/How-to-Use-Brackets
-* https://github.com/shumpei/brackets-formatter-extension
+* Install Beautify using the File/Extensions Manager menu selection
+
+JSON
 * http://www.json.org/
 * http://jsonlint.org/
 
