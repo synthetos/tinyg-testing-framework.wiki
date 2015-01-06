@@ -5,17 +5,15 @@ Packages Used By the Tester
 * https://www.npmjs.com/package/should
   * https://github.com/shouldjs/should.js
 
-Brackets (Javascript IDE)
+Dev tools and references 
 * http://brackets.io/
   * https://github.com/adobe/brackets
   * https://github.com/adobe/brackets/wiki/How-to-Use-Brackets
   * Install Beautify using the File/Extensions Manager menu selection
-
-JSON
 * http://www.json.org/
-* http://jsonlint.org/
+  * http://jsonlint.org/
 
-Some More Tutorials and Examples
+Tutorials and Examples
 * https://www.youtube.com/watch?v=JZmL1Rihpt8  (good video introducing Mocha/should)
 * http://howtonode.org/hello-node
 * http://code.tutsplus.com/tutorials/testing-in-nodejs--net-35018
@@ -28,5 +26,3 @@ Useful Commands
 
 Open Questions
 * How do you (or can you?) start the grunt runner from within bracket - or do you have to go to a term window to do this?
-
-* 
