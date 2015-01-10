@@ -17,7 +17,7 @@ This will get (almost) everything you need now to run the test files.
 
 You may also need to install grunt to be globally accessible:
 
-* sudo npm install -g grunt-cli
+* `sudo npm install -g grunt-cli`
 
 After that is complete you should be able to run grunt at the command line and it will attempt to run the test in the `spec/core` folder.
 
