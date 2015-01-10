@@ -1,9 +1,9 @@
 ##General
-* A *test* exercises a single function and returns pass or fail for that function. For example, read and validate the firmware build number. 
+* A **test** exercises a single function and returns pass or fail for that function. For example, read and validate the firmware build number. 
 
-* The unit-under-test (UUT) is typically a TinyG board or simulation.
+* The unit-under-test (**UUT**) is typically a TinyG board or simulation.
 
-* Tests are organized in *suites*. Suites may run multiple tests to validate a single feature or multiple features with similar functionality. For example, a homing suite may run multiple happy-path and exception tests on that one feature. A configuration test may validate reading and writing a range of configuration values.
+* Tests are organized in **test suites**. Suites may run multiple tests to validate a single feature or multiple features with similar functionality. For example, a homing suite may run multiple happy-path and exception tests on that one feature. A configuration test may validate reading and writing a range of configuration values. Test suites are usually a single javascript file and its accompanying YAML (.yml) file, but either may have children.
 
 * One rule in testing is that tests should not rely on the exit state of the previous test(s). This rule may be bent within a suite, but should never be broken across suites. One bend is that any given test should attempt to restore the UUT to its 'before' state so we can avoid time consuming total resets for each test.
 
@@ -23,3 +23,9 @@
   * L02 - Board tests - tests designed to run on a board with physical devices such as motors, switches, LEDs, or other sensors or actuators. Tests in this level may be further specified by what hardware is present.
 
   * L03 - Machine tests - tests designed to run on specific machine hardware. Tests in this level may be further specified by the machine type, specific machine or model, and the physical configuration of the machine.
+
+* Directory organization is set up so that sorted wildcard searches will run the tests in the correct order. FOr example:
+  * /tests
+    * /L1-001-startup
+      * /001-startup.js
+      * /001-startup.yml
