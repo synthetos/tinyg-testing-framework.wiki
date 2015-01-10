@@ -13,7 +13,11 @@ These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. Plea
 * At the terminal run<br>
 `npm install`
 
-This will get everything you need now to run the test files.
+This will get (almost) everything you need now to run the test files. 
+
+You may also need to install grunt to be globally accessible:
+
+* sudo npm install -g grunt-cli
 
 After that is complete you should be able to run grunt at the command line and it will attempt to run the test in the `spec/core` folder.
 
