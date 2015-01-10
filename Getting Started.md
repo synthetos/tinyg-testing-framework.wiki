@@ -13,7 +13,7 @@ These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. Plea
 * At the terminal run<br>
 `npm install`
 
-This will get (almost) everything you need now to run the test files. 
+This will get (almost) everything you need to run. 
 
 You may also need to install grunt to be globally accessible:
 
