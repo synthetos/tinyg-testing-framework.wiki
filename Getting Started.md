@@ -1,6 +1,6 @@
 Installation
 ===
-These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. Please don't try this on anything else.
+These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. We found this failed on OSX 10.8.5.
 
 * Install nodeJS from here: http://nodejs.org/download/
 
