@@ -18,7 +18,7 @@ Running "mochaTest:test" (mochaTest) task
   1 failing
 
 
-/Users/alden/Projects/proj80_tinyg-test-framework/tinyg-testing-framework/node_modules/mocha/lib/reporters/base.js:168
+  /Users/alden/Projects/proj80_tinyg-test-framework/tinyg-testing-framework/node_modules/mocha/lib/reporters/base.js:168
       , index = stack.indexOf(message) + message.length
 </pre>
 In this case pysically disconnect and reconnct the USB port
