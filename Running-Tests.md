@@ -9,7 +9,7 @@ Steps
 ###Troubleshooting
 These troubleshooting tips are mostly things we've found while running on a Mac/Yosemite (10.10) Most are v8 but may apply to v9.
 
-- If the USB is having problems connecting you may get a message like this:
+- If the *USB is having problems connecting* you may get a message like this:
 <pre>
 Running "mochaTest:test" (mochaTest) task
 
@@ -22,7 +22,7 @@ Running "mochaTest:test" (mochaTest) task
 </pre>
 Do in this order until it works: (1) disconnect from any other program that has grabbed the USB port, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
 
-- Tests time out. It's not getting a response from the board:
+- *Tests time out*. It's not getting a response from the board:
 <pre>
 Running "mochaTest:test" (mochaTest) task
 Setting precondition communication and system parameters
@@ -44,4 +44,4 @@ Setting precondition communication and system parameters
 </pre>
 Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
 
-- Mac kernel panics (reboots). Blame the FTDI USB driver that can get unhappy sometimes. Steps to recover: Reboot your system. Oh, wait, it did this for you. You may have to manually kill the Brackets editor if it fires up again on restart and has become unresponsive.
+- *Mac kernel panics* (reboots). Blame the FTDI USB driver that can get unhappy sometimes. Steps to recover: Reboot your system. Oh, wait, it did this for you. You may have to manually kill the Brackets editor if it fires up again on restart and has become unresponsive.
