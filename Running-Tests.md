@@ -11,14 +11,11 @@ Steps
 <pre>
 Running "mochaTest:test" (mochaTest) task
 
-
   1) "before all" hook
 
   0 passing (46ms)
   1 failing
 
-
-  /Users/alden/Projects/proj80_tinyg-test-framework/tinyg-testing-framework/node_modules/mocha/lib/reporters/base.js:168
-      , index = stack.indexOf(message) + message.length
+  /Users/alden/Projects/proj80_tinyg-test-framework/tinyg-testing-framework/node_modules/mocha/lib/reporters/base.js:168, index = stack.indexOf(message) + message.length
 </pre>
-In this case pysically disconnect and reconnct the USB port
+Do in this order (1) disconnect from any other program that has grabbed the USB port, (2) pyhsically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
