@@ -24,8 +24,8 @@ If the documentation on this page disagrees with that in the file(s) then the fi
 #   "returns:" OR "exists:" OR "hasKeys:" OR "exactKeys:" (only one, or none). Cases:
 #     returns: xyz    exact match for the floating point, integer or string returned
 #     returns: null   exact match for null, but key must be present
-#     exists: 1       any non-null matches (passes test)
-#     exists: 0       null or missing value matches
+#     exists: true    any non-null matches (passes test)
+#     exists: false   null or missing value matches
 #
 #     hasKeys: [x, y] array of key names that must exist but other keys may also exist
 #
