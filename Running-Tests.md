@@ -18,4 +18,26 @@ Running "mochaTest:test" (mochaTest) task
 
   /Users/yourname/Projects/tinyg-testing-framework/node_modules/mocha/lib/reporters/base.js:168, index = stack.indexOf(message) + message.length
 </pre>
-Do in this order (1) disconnect from any other program that has grabbed the USB port, (2) pyhsically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
+Do in this order until it works: (1) disconnect from any other program that has grabbed the USB port, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
+
+- Tests time out. It's not getting a response from the board:
+<pre>
+Running "mochaTest:test" (mochaTest) task
+Setting precondition communication and system parameters
+
+Test parameters:
+  Tue Jan 27 2015 08:51:44 GMT-0500 (EST)
+  1) "before all" hook
+
+  0 passing (2s)
+  1 failing
+
+  1)  "before all" hook:
+     Error: timeout of 2000ms exceeded
+      at null.<anonymous> (/Users/yuorname/Projects/tinyg-testing-framework/node_modules/mocha/lib/runnable.js:159:19)
+      at Timer.listOnTimeout [as ontimeout] (timers.js:112:15)
+
+Warning: Task "mochaTest:test" failed. Use --force to continue.
+Aborted due to warnings.
+</pre>
+Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
