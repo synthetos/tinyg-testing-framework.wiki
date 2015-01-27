@@ -25,7 +25,7 @@ Do in this order until it works: (1) disconnect from any other program that has 
 Running "mochaTest:test" (mochaTest) task
 Setting precondition communication and system parameters
 
-Test parameters:
+ Test parameters:
   Tue Jan 27 2015 08:51:44 GMT-0500 (EST)
   1) "before all" hook
 
@@ -37,7 +37,7 @@ Test parameters:
       at null.<anonymous> (/Users/yuorname/Projects/tinyg-testing-framework/node_modules/mocha/lib/runnable.js:159:19)
       at Timer.listOnTimeout [as ontimeout] (timers.js:112:15)
 
-Warning: Task "mochaTest:test" failed. Use --force to continue.
-Aborted due to warnings.
+ Warning: Task "mochaTest:test" failed. Use --force to continue.
+ Aborted due to warnings.
 </pre>
 Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
