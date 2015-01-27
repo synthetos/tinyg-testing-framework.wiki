@@ -44,4 +44,4 @@ Setting precondition communication and system parameters
 </pre>
 Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
 
-- Mac kernel panics (reboots). Blame the FTDI driver that can get unhappy sometimes. Steps to recover: Rboot your system. Oh, wait, it did this for you.
+- Mac kernel panics (reboots). Blame the FTDI USB driver that can get unhappy sometimes. Steps to recover: Reboot your system. Oh, wait, it did this for you.
