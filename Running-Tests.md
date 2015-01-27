@@ -1,6 +1,6 @@
 This page describes how to run tests once you already have the test framework set up. See [here](Getting-Started) for setting up the tesst framework.
 
-##Startup
+##Running A Test
 Steps
 - Navigate to the test directory. Something like `/Users/yourname/.../tinyg-testing-framework`
 - Disconnect any terminal or program that already has claimed the USB port. This may be Chilipeppr's serial-port-json-server, Coolterm (or some other terminal), or your custom controller program. 
