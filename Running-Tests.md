@@ -7,6 +7,8 @@ Steps
 - Run the grunt command. Something like `grunt --grep @v8`
 
 ###Troubleshooting
+These troubleshooting tips are mostly things we've found while running on a Mac/Yosemite (10.10) Most are v8 but may apply to v9.
+
 - If the USB is having problems connecting you may get a message like this:
 <pre>
 Running "mochaTest:test" (mochaTest) task
@@ -41,3 +43,5 @@ Setting precondition communication and system parameters
  Aborted due to warnings.
 </pre>
 Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
+
+- Mac kernel panics (reboots). Blame the FTDI driver that can get unhappy sometimes. Steps to recover: Rboot your system. Oh, wait, it did this for you.
