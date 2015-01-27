@@ -37,3 +37,7 @@ Gotchas
 Note that at this time the serial port is hard coded.
 
 TODO: Make this a command line argument to grunt or have auto detection in the script.
+
+Running Tests
+====
+Go [here](Running-Tests)
