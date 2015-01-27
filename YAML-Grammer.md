@@ -6,7 +6,7 @@ If the documentation on this page disagrees with that in the file(s) then the fi
 
 ### YAML Syntax for JSON Get/Set Tests 
 This is the yml for parameter getting and setting
-See here for [TinyG parameters](https://github.com/synthetos/TinyG/wiki/TinyG-Configuration)
+See [TinyG parameters](https://github.com/synthetos/TinyG/wiki/TinyG-Configuration)
 
 Required: 
 - "parameters:" as an array OR "parameter:" as a string,
@@ -28,7 +28,7 @@ Optional:
  - exactKeys: [x, y] array of key names that must match exactly; there must be exactly those keys in the response, no more, no less
 
 - "status:" - matches return code 
-  - status: 0       status = 0 means comamnd returned OK (0=OK)
+  - status: 0       status = 0 means command returned OK (0=OK)
   - <omitted>       same as status: 0
   - status: nnn     integer match so non-zero status can be interpreted as success
 
