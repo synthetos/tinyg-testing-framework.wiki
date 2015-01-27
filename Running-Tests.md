@@ -1,0 +1,1 @@
+This page describes how to run tests once you already have the test framework set up. See [here] for setting up the tesst framework.
