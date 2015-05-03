@@ -1,5 +1,5 @@
 ##General
-* A **test** exercises a single function and returns pass or fail for that function. For example, read and validate the firmware build number. 
+* A **test** exercises a single function and returns pass or fail for that function. For example, read and validate the firmware build number, or run a straight feed and validate end position and velocity.
 
 * The unit-under-test (**UUT**) is typically a TinyG board, a board driving a machine, or a simulation.
 
