@@ -26,15 +26,14 @@ After that is complete you should be able to run grunt at the command line and i
 
 Grunt looks at the `Gruntfile.js` then looks for the default task (which is mochaTest right now) and runs it.  We will add more specific files and tests as time goes on, and probably replace grunt with some native javascript.
 
-###Using the Node TinyG G consolde Directly
-You may need to update the tinyg module first:
+###Using the Node TinyG G Consold Directly
+You may need to update the tinyg module first:<br>
 `sudo npm install -g tinyg`
 
-Then just call g directly to get a console:
+Then just call g directly to get a console:<br>
 `g`
 
-A problem right now is that status reports are "lost" when you don't specify a log file. If you want to see it in line, you specify stderr:
-
+A problem right now is that status reports are "lost" when you don't specify a log file. If you want to see it in line, you specify stderr: <br>
 `g -g /dev/stderr`
 
-Hit ^c to exit. If there's motion the first ^c will send a ! 
+Hit `^c` to exit. If there's motion the first ^c will send a ! 
