@@ -9,6 +9,8 @@ We try to keep this somewhat organized, but it's pretty dynamic.
 
 1. Provide a test runner that let's you select one ore more YAML files to include in a test run. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
 
+1. Find some way to manage before_all and before_each scoping to accommodate multiple test sets in a test suite file.
+
 ## On The List
 
 1. More control over manual tests. Change syntax for manual tests so they can be turned on and off. Something like:
