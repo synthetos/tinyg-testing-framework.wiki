@@ -3,7 +3,7 @@ We try to keep this somewhat organized, but it's pretty dynamic.
 ## High Priority
 - Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
 
--
+- Provide a test runner that let's you select one ore more YAML files to run in the test suite. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
 
 ## On The List
 
