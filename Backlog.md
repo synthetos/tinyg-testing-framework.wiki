@@ -13,6 +13,7 @@ We try to keep this somewhat organized, but it's pretty dynamic.
 1. Find some way to manage before_all and before_each scoping to accommodate multiple test sets in a test suite file.
 
 ## On The List
+1. Some way to drop into a console using G module. For diagnosing problems in the tests - e.g. show status, list settings, change values, etc.
 
 1. More control over manual tests. Change syntax for manual tests so they can be turned on and off. Something like:
   ```
