@@ -1,19 +1,19 @@
 We try to keep this somewhat organized, but it's pretty dynamic.
 
 ## High Priority
-- Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
+1. Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
 
-- Provide a test runner that let's you select one ore more YAML files to run in the test suite. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
+1. Provide a test runner that let's you select one ore more YAML files to include in a test run. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
 
 ## On The List
 
-- More control over manual tests. Change syntax for manual tests so they can be turned on and off. SOmething like:
+1. More control over manual tests. Change syntax for manual tests so they can be turned on and off. Something like:
 ```
 manualTest: ${manual}
   prompt: Text to be sent to the user for a manual test
 ```
 This will allow a test suite to be run without visual inspection or operator intervention being required. standard endPosition, status and stat tests would still apply. The manual portion is omitted or always passes.
 
-- Add a (q)uit to the manual test options Y and N. Quits the current test run (set or suite) and reports results collected up to that point. 
+1. Add a (q)uit to the manual test options Y and N. Quits the current test run (set or suite) and reports results collected up to that point. 
 
 ## Parking Lot
