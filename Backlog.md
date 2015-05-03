@@ -2,6 +2,7 @@ We try to keep this somewhat organized, but it's pretty dynamic.
 
 ## Bugs
 1. Turn off G node reporting
+2. Results think that the end position failed when it was actually successful. Precision error?
 
 ## High Priority
 1. Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
