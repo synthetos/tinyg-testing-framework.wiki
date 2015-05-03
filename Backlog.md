@@ -1,0 +1,19 @@
+We try to keep this somewhat organized, but it's pretty dynamic.
+
+## High Priority
+- Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
+
+-
+
+## On The List
+
+- More control over manual tests. Change syntax for manual tests so they can be turned on and off. SOmething like:
+```
+manualTest: ${manual}
+  prompt: Text to be sent to the user for a manual test
+```
+This will allow a test suite to be run without visual inspection or operator intervention being required. standard endPosition, status and stat tests would still apply. The manual portion is omitted or always passes.
+
+- Add a (q)uit to the manual test options Y and N. Quits the current test run (set or suite) and reports results collected up to that point. 
+
+## Parking Lot
