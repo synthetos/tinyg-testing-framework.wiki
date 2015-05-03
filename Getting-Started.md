@@ -22,7 +22,7 @@ You may also need to install grunt to be globally accessible:
 After that is complete you should be able to run grunt at the command line and it will attempt to run the test in the `spec/core` folder.
 
 * Now run the test<br>
-`grunt --grep @v8`  
+`grunt`  
 
 The tag v8 is described below.  Just know now that by running `grunt`, grunt looks at the `Gruntfile.js` then looks for the default task (which is mochaTest right now) and runs it.  We will add more specific files and tests as time goes on.
 
