@@ -1,5 +1,8 @@
 We try to keep this somewhat organized, but it's pretty dynamic.
 
+## Bugs
+1. Turn off G node reporting
+
 ## High Priority
 1. Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
 
@@ -15,5 +18,7 @@ manualTest: ${manual}
   This will allow a test suite to be run without visual inspection or operator intervention being required. standard endPosition, status and stat tests would still apply. The manual portion is omitted or always passes.
 
 1. Add a (q)uit to the manual test options Y and N. Quits the current test run (set or suite) and reports results collected up to that point. 
+
+1. Timeout should skip to next test. If a test times out it should fail the current test and start the next test. The timeout may occur in either the automatic or manual portion of the test.
 
 ## Parking Lot
