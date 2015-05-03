@@ -4,7 +4,7 @@ This page describes how to run tests once you already have the test framework se
 Steps
 - Navigate to the test directory. Something like `/Users/yourname/.../tinyg-testing-framework`
 - Disconnect any terminal or program that already has claimed the USB port. This may be Chilipeppr's serial-port-json-server, Coolterm (or some other terminal), or your custom controller program. 
-- Run the grunt command. Something like `grunt --grep @v8`
+- Run the grunt command. Something like `grunt`
 
 ###Troubleshooting
 These troubleshooting tips are mostly things we've found while running on a Mac/Yosemite (10.10) Most are v8 but may apply to v9.
