@@ -6,7 +6,7 @@ We try to keep this somewhat organized, but it's pretty dynamic.
 2. Results think that the endPosition failed when it was actually successful
 
 ## High Priority
-1. Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat"
+1. Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat". In this case if the status (return code) fails we will probably want to record that and skip the manual test. 
 
 1. Provide a test runner that let's you select one ore more YAML files to include in a test run. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
 
@@ -32,3 +32,5 @@ manualTest: ${manual}
 
 ## Parking Lot
 1. Provide a way to scope variables at the test set or suite level. If this comes "for free" with the before_all, before_each scoping then great, otherwise it's not important enough to address right now.
+
+1. Can you still send bells to the console (control G)? One bell would be a good indication that the auto test passed and the manual test is ready. 3 bells in rapid succession indicates the auto failed and we are skipping the manual test.
