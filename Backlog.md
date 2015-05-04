@@ -28,5 +28,7 @@ manualTest: ${manual}
 
 1. The tester should indicate if the .js file is missing. I inadvertently deleted it and the test completed successfully and "0 tests completed successfully - Done, with no errors". 
 
+1. If a variable cannot be looked up (failure) the tester should fail the entire test run and report the missing variable. Right now it's silent and runs the test with something undefined in place of that variable.
+
 ## Parking Lot
 1. Provide a way to scope variables at the test set or suite level. If this comes "for free" with the before_all, before_each scoping then great, otherwise it's not important enough to address right now.
