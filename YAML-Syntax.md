@@ -1,8 +1,12 @@
-This page describes the YAML grammers used by the tester. We try to document these in a few key files such as:
+This page describes the YAML syntax used by the tester. This page documents conventions that are used across the various JavaScript files that make up the test framework.
 
-- 001-Startup.yml
+Recognize that different tests may use, extend, or ignore the syntax described here - in any way that's useful for that test. Please refer to the individual readme.md files in the /tests directory for the definitive syntax for a given test suite. Most should refer back to here, though.
 
-If the documentation on this page disagrees with that in the file(s) then the file is probably correct and this page should be updated. 
+## Globals and Substitution
+
+
+
+## OLDER STUFF
 
 ### YAML Syntax for JSON Get/Set Tests 
 This is the yml for parameter getting and setting
