@@ -1,4 +1,4 @@
-This page describes the various YAML grammers used by the tester. We try to document these in a few key files such as:
+This page describes the YAML grammers used by the tester. We try to document these in a few key files such as:
 
 - 001-Startup.yml
 
