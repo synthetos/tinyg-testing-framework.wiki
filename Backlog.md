@@ -6,23 +6,30 @@ We try to keep this somewhat organized, but it's pretty dynamic.
 2. [X] Results think that the endPosition failed when it was actually successful
 
 ## High Priority
-1. [ ] Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat". In this case if the status (return code) fails we will probably want to record that and skip the manual test. 
+1. [X] Test status code returned in {f} response footer. Call this "status". Change status report machine status to "stat". In this case if the status (return code) fails we will probably want to record that and skip the manual test.
+  1. **UPDATED:** Instead this is part of `endCondition` and `endState` as `rc`.
 
-1. [ ] Provide a test runner that let's you select one ore more YAML files to include in a test run. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
+1. [X] Provide a test runner that let's you select one ore more YAML files to include in a test run. Currently grunt will only run one named file. Files are being copied to be that file name so they can be run.
 
-1. [ ] Find some way to manage before_all and before_each scoping to accommodate multiple test sets in a test suite file.
+  1. **UPDATED:** Instead we allow a key `focus` to be `true` to specify only those tests to be run. if *any* tests have `focus: true` then those are the only ones that are run.
+
+1. [X] Find some way to manage before_all and before_each scoping to accommodate multiple test sets in a test suite file.
+
+  1. All tests are part of a "suite". If a test has a `tests` key that contains an array, then that test becomes a "suite", and can then have `beforeAll`, `beforeEach`, `setValues`, and `setValuesEach`. Also, `timeout` and `endCondition` values will be inherited from the parent suite.
 
 ## On The List
 1. [ ] Some way to drop into a console using G module. For diagnosing problems in the tests - e.g. show status, list settings, change values, etc.
 
-1. [ ] More control over manual tests. Change syntax for manual tests so they can be turned on and off. Something like:
+1. [X] More control over manual tests. Change syntax for manual tests so they can be turned on and off. Something like:
   ```
 manualTest: ${manual}
   prompt: Text to be sent to the user for a manual test
   ```
   This will allow a test suite to be run without visual inspection or operator intervention being required. standard endPosition, status and stat tests would still apply. The manual portion is omitted or always passes.
 
-1. [ ] Add a (q)uit to the manual test options Y and N. Quits the current test run (set or suite) and reports results collected up to that point. 
+  1. This now takes the form of `manualPrompt` which can either be an arbitrary string which will be what is displayed, or the value `true` in which case the test name will be shown as the prompt.
+
+1. [X] Add a (q)uit to the manual test options Y and N. Quits the current test run (set or suite) and reports results collected up to that point. 
 
 1. [ ] Timeout should skip to next test. If a test times out it should fail the current test and start the next test. The timeout may occur in either the automatic or manual portion of the test.
 
