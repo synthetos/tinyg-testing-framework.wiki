@@ -34,12 +34,21 @@ As a special exception, if the top level of the referred-to file is an array, th
 
 ## Nested tests
 
-If a test contains the key `test` that is an array of objects, then it will be treated as a "suite". Suites can have the following tags:
+If a test contains the key `test` that is an array of objects, then it will be treated as a "suite".
+
+The top-level sute has two special keys:
+
+* `precondition` - this is where the top-level `beforeEach`, `beforeAll`, `timeout`, etc keys that apply to all suites are found. This is different from other suites where these keys are found in the suite data itself. Otherwise all values are interpreted in the same manner.
+* `variables` - this is the dictionary that will be used for all variable substitutions throughout the file and all included files. This happens when the data is loaded.
+
+Suites can have the following tags:
 
 * `beforeAll`, `beforeEach` - These are strings (possibly multi-line) that contains gcode that will be executed before all tests or before each test (respectively).
   * `beforeAll` will be considered "done" when there have been as many `{r: ...}` responses as lines in the `beforeAll` string. This will *ignore* the response code (in the footer) and status reports!
   * `beforeEach` will be considered "done" when an `{sr: {stat: 3}}` is recieved.
   * [ ] TODO - Provide an `endCondition` mechanism the `beforeAll` and `beforeEach`.
+* `setValues`, `setValuesEach` - These arrays represent data to be converted to JSON and sent to the TinyG before all tests or before each test, respectively.
+  * After each value is sent it will wait for *one* `{r: ... }` response. There will be no attempt to ensure that the response and the sent data match. The response code in the footer will be ignored.
 * `timeout` - This is the same as the `timeout` value of tests, and will be used as the default for all nested tests. This is in (possibly fractional) seconds.
 * `endCondition` - This hash provides key->value pairs to match the rolling status reports. **Any** key provided that matches that same key of any status report will consider this test as "done".
   * As a special exception, the key `rc` refers to the response code in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
