@@ -18,13 +18,13 @@ variables:
 
 test:
   # Other stuff...
-  lookForStatus: $status.OK
+  endCondition: { stat: $stat.OK }
   timeout: ${timeout}
 ```
 
 The resulting javascript value for `test.timeout` will be `10`, since it looked in the `variables` hash for `timeout`, and got a return value of `10`.
 
-Similarly, the resulting javascript value for `test.lookForStatus` will be `1`, since it looked in the `variables` hash for `status`, then inside that for `OK`, and got a return value of `1`.
+Similarly, the resulting javascript value for `test.endCondition.stat` will be `1`, since it looked in the `variables` hash for `stat`, then inside that for `OK`, and got a return value of `1`.
 
 ## Including other files
 
