@@ -75,11 +75,33 @@ Suites can have the following tags:
 
 Each test can contain the following keys:
 
+* `name` - This is the name of the test to be reported if the test fails.
+* `gcode` - This is the code the send to the TinyG for this test. It may be made into multiple lines using the `|` operator:
+
+  ```yaml
+  # Inside the test:
+  - name: Example Test
+    gcode: |
+      ; This is interpreted as gcode, and must use gcode comment characters
+      g0 x0 y0 ; go to x0 y0
+      ; Care must be taked to indent all the gcode lines at the same or deeper level
+      ; in order for the yaml parser to keep them in one block.
+  ```
 * `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
 * `endState` - This hash is compared agains the rolling status reports once the `endCondition` has matched.
   * As a special exception, the key `rc` refers to the response code in the second position of the footer of the last `{r: ...}` response.
   * All other keys are compared against the same keys of a rolling recording of all `{sr: {...}}` status reports.
-  * *All* provided keys must match values with the status report (or response code).
+  * *All* provided keys must match values with the status report (or response code), or the test will fail.
+  * Values of the `endCondition` are not used for `endState`, so if you need a vlaue to be both an `endCondition` and matched in the `endState`, you must specify it in both.
+* `manualPrompt` - This will add a manual prompt after this test.
+  * The test provided as the value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to ail it and quit all further testing.
+  * If the value `true` is passed, then the name of this test will be used as the prompt.
+  * The manual test will be run regardless of whether the automatic test passed or not.
+* `focus` - If `true`, then only this test (and all other tests that have `focus: true`) will be executed.
+  * If not tests in the system have `focus` set to `true`, then all tests are run.
+  * The value `false` can be used, or the `focus` key can be absent. Both yield the same results.
+
+
 
 ## OLDER STUFF
 
