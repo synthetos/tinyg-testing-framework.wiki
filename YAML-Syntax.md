@@ -49,14 +49,37 @@ Suites can have the following tags:
   * [ ] TODO - Provide an `endCondition` mechanism the `beforeAll` and `beforeEach`.
 * `setValues`, `setValuesEach` - These arrays represent data to be converted to JSON and sent to the TinyG before all tests or before each test, respectively.
   * After each value is sent it will wait for *one* `{r: ... }` response. There will be no attempt to ensure that the response and the sent data match. The response code in the footer will be ignored.
-* `timeout` - This is the same as the `timeout` value of tests, and will be used as the default for all nested tests. This is in (possibly fractional) seconds.
-* `endCondition` - This hash provides key->value pairs to match the rolling status reports. **Any** key provided that matches that same key of any status report will consider this test as "done".
+  * For example, to configure the status reports, you can use:
+
+    ```yaml
+    #...
+    setValues:
+      - sr:
+        posx: true
+        posy: true
+        stat: true
+    ```
+  * Care must be taken to *always* have at least `stat` in the status reports, and to not turn status reports off completely. If status reports are turned off, the `rc` key may be used in `endCondition` to terminate tests. Use with caution.
+
+* `timeout` - This is the same as the `timeout` value of the contained tests, and will be used as the default for all nested tests. This is in (possibly fractional) seconds.
+* `endCondition` - This hash provides key->value pairs to match the rolling status reports. **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
   * As a special exception, the key `rc` refers to the response code in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
   * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
 
     ```yaml
     endCondition: { stat: 3 }
     ```
+  * Each test can *override* (but not add to) the specified `endCondition`.
+
+## Tests
+
+Each test can contain the following keys:
+
+* `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
+* `endState` - This hash is compared agains the rolling status reports once the `endCondition` has matched.
+  * As a special exception, the key `rc` refers to the response code in the second position of the footer of the last `{r: ...}` response.
+  * All other keys are compared against the same keys of a rolling recording of all `{sr: {...}}` status reports.
+  * *All* provided keys must match values with the status report (or response code).
 
 ## OLDER STUFF
 
