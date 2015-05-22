@@ -94,7 +94,7 @@ Each test can contain the following keys:
   * *All* provided keys must match values with the status report (or response code), or the test will fail.
   * Values of the `endCondition` are not used for `endState`, so if you need a vlaue to be both an `endCondition` and matched in the `endState`, you must specify it in both.
 * `manualPrompt` - This will add a manual prompt after this test.
-  * The test provided as the value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to ail it and quit all further testing.
+  * The test provided as the value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to fail it and quit all further testing.
   * If the value `true` is passed, then the name of this test will be used as the prompt.
   * The manual test will be run regardless of whether the automatic test passed or not.
 * `focus` - If `true`, then only this test (and all other tests that have `focus: true`) will be executed.
