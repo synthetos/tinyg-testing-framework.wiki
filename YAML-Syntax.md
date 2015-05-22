@@ -32,7 +32,22 @@ If any object contains the key `include` followed by a file name, it will load t
 
 As a special exception, if the top level of the referred-to file is an array, then the object will be *replaced* with the array from the file. There will *not* be a merge of the file contents and the included file. Further, if the container of the object with the `include` is an array, and the contents of the referred-to file is an array, then the the array *contents* will be spliced into the parent array in place of the object.
 
-Examples:  TODO
+## Nested tests
+
+If a test contains the key `test` that is an array of objects, then it will be treated as a "suite". Suites can have the following tags:
+
+* `beforeAll`, `beforeEach` - These are strings (possibly multi-line) that contains gcode that will be executed before all tests or before each test (respectively).
+  * `beforeAll` will be considered "done" when there have been as many `{r: ...}` responses as lines in the `beforeAll` string. This will *ignore* the response code (in the footer) and status reports!
+  * `beforeEach` will be considered "done" when an `{sr: {stat: 3}}` is recieved.
+  * [ ] TODO - Provide an `endCondition` mechanism the `beforeAll` and `beforeEach`.
+* `timeout` - This is the same as the `timeout` value of tests, and will be used as the default for all nested tests. This is in (possibly fractional) seconds.
+* `endCondition` - This hash provides key->value pairs to match the rolling status reports. **Any** key provided that matches that same key of any status report will consider this test as "done".
+  * As a special exception, the key `rc` refers to the response code in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
+  * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
+
+    ```yaml
+    endCondition: { stat: 3 }
+    ```
 
 ## OLDER STUFF
 
