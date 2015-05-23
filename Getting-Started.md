@@ -32,7 +32,7 @@ node_modules/.bin/jasmine
 
 Jasmine looks at the `spec/support/jasmine.json`, which specifies what files to load.
 
-We have a running document on the format of you YAML files here.
+We have a running document on the format of our YAML files [here](https://github.com/synthetos/tinyg-testing-framework/wiki/YAML-Syntax).
 
 ###Using the Node TinyG G Console Directly
 You may need to update the tinyg module first:<br>
