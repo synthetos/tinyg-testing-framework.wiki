@@ -15,16 +15,24 @@ These are instructions for OSX Yosemite (OSX 10.10). It might work on 10.9. We f
 
 This will get (almost) everything you need to run. 
 
-You may also need to install grunt to be globally accessible:
+You can *optionally* install jasmine to be run globally:
 
-* `sudo npm install -g grunt-cli`
+* `sudo npm install -g jasmine`
 
-After that is complete you should be able to run grunt at the command line and it will attempt to run the test in the `spec/core` folder.
+After that is complete you should be able to run jasmine at the command line and it will attempt to run the tests matching `spec/"**/*[sS]pec.js"`.
 
 * Now run the test<br>
-`grunt`  
 
-Grunt looks at the `Gruntfile.js` then looks for the default task (which is mochaTest right now) and runs it.  We will add more specific files and tests as time goes on, and probably replace grunt with some native javascript.
+```bash
+jasmine
+
+# OR, if you chose to not install jasmine globally, it's available locally:
+node_modules/.bin/jasmine
+```
+
+Jasmine looks at the `spec/support/jasmine.json`, which specifies what files to load.
+
+We have a running document on the format of you YAML files here.
 
 ###Using the Node TinyG G Console Directly
 You may need to update the tinyg module first:<br>
