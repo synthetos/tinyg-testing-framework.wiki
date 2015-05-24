@@ -14,7 +14,7 @@ For example, if the yaml contains:
 variables:
   timeout: 10
   stat:
-    OK: 1
+    OK: 0
 
 test:
   # Other stuff...
@@ -24,7 +24,7 @@ test:
 
 The resulting javascript value for `test.timeout` will be `10`, since it looked in the `variables` hash for `timeout`, and got a return value of `10`.
 
-Similarly, the resulting javascript value for `test.endCondition.stat` will be `1`, since it looked in the `variables` hash for `stat`, then inside that for `OK`, and got a return value of `1`.
+Similarly, the resulting javascript value for `test.endCondition.stat` will be `0`, since it looked in the `variables` hash for `stat`, then inside that for `OK`, and got a return value of `0`.
 
 ## Including other files
 
