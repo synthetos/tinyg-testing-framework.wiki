@@ -110,7 +110,7 @@ Suites can have the following tags:
 
 * `focus`
   * If `true`, then only this test (and all other tests that have `focus: true`) will be executed.
-  * If `focus` is declared in the `before` section of a file than that file will be in focus.
+  * If `focus` is declared in the `before` section of a test suite than that entire suite will be in focus.
   * If no tests in the system have `focus` set to `true`, then all tests are run.
   * The value `false` can be used, or the `focus` key can be absent. Both yield the same results.
   * This is useful for turning groups of tests on and off using substitutions.
