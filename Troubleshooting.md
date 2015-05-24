@@ -1,7 +1,7 @@
 This page contains some common errors and what to d about them
 
 ### Test Won't Start
-Errs out immediately with:
+Errs out immediately with something like:
 
 ```
 ShopMac:tinyg-testing-framework home$ jasmine
