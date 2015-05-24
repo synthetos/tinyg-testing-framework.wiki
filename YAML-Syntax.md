@@ -44,7 +44,7 @@ As a special exception, if the top level of the referred-to file is an array, th
 
 If a test contains the key `test` that is an array of objects, then it will be treated as a "suite". (##### says `test` here, but `tests` in the .yml file)
 
-The top-level sute has two special keys:
+The top-level suite has two special keys:
 
 * `precondition` - this is where the top-level `beforeEach`, `beforeAll`, `timeout`, etc keys that apply to all suites are found. This is different from other suites where these keys are found in the suite data itself. Otherwise all values are interpreted in the same manner.
 * `variables` - this is the dictionary that will be used for all variable substitutions throughout the file and all included files. This happens when the data is loaded.
