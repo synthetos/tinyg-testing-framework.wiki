@@ -82,6 +82,7 @@ Suites can have the following tags:
   * This hash provides key->value pairs to match the rolling status reports (`sr`). **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
   * `rc` may also be used as an endCondition. This refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
   * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
+
     ```yaml
     endCondition: { stat: 3 }
     --or--
