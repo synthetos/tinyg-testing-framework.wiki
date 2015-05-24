@@ -14,17 +14,17 @@ For example, if the yaml contains:
 variables:
   timeout: 10
   stat:
-    OK: 0
+    stop: 3
 
 test:
   # Other stuff...
-  endCondition: { stat: $stat.OK }
+  endCondition: { stat: $stat.stop }
   timeout: ${timeout}
 ```
 
 The resulting javascript value for `test.timeout` will be `10`, since it looked in the `variables` hash for `timeout`, and got a return value of `10`.
 
-Similarly, the resulting javascript value for `test.endCondition.stat` will be `0`, since it looked in the `variables` hash for `stat`, then inside that for `OK`, and got a return value of `0`.
+Similarly, the resulting javascript value for `test.endCondition.stat` will be `3`, since it looked in the `variables` hash for `stat`, then inside that for `stop`, and got a return value of `3`.
 
 ## Including other files
 
