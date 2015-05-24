@@ -90,10 +90,11 @@ Each test can contain the following keys:
   # Inside the test:
   - name: Example Test
     gcode: |
-      ; This is interpreted as gcode, and must use gcode comment characters
+      ; This is interpreted as gcode
       g0 x0 y0 ; go to x0 y0
-      ; Care must be taked to indent all the gcode lines at the same or deeper level
-      ; in order for the yaml parser to keep them in one block.
+      ; Care must be taken to indent all the gcode lines at the same or 
+      ; deeper level in order for the yaml parser to keep them in one block.
+      ; Comments must start with ( or ; (TinyG treats ; as a comment)
   ```
 * `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
 * `endState` - This hash is compared agains the rolling status reports once the `endCondition` has matched.
