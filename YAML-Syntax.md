@@ -80,14 +80,16 @@ Suites can have the following tags:
 
 * `endCondition`
   * This hash provides key->value pairs to match the rolling status reports (`sr`). **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
-  * `rc` may also be used as an endCondition. This refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
-  * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
 
     ```yaml
     endCondition: { stat: 3 }
-    --or--
+    ```
+  * `rc` may also be used as an endCondition. This refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
+
+    ```yaml
     endCondition: { rc: 0 }
     ```
+  * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
   * Each test can *override* (but not add to) the specified `endCondition`.
   * All other endCondition (and endState) keys are compared against the same keys of a rolling recording of all `{sr: {...}}` status reports. (#### I'm not sure what this means or if my editing has destroyed the proper meaning)
   * *All* provided endCondition (and endState) keys must match values with the status report (or response code), or the test will fail.
