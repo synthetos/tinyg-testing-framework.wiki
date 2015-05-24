@@ -24,7 +24,7 @@ Do in this order until it works:
 1. reboot your system
 
 ###Tests Time Out
-It's probably not getting a response from the board. Do in this order until it works: 
+The tester is probably not getting a command to the board or not getting a response from the board. Do in this order until it works: 
 
 1. check your cables and power supplies
 1. get rid of any USB hubs in the path to the TinyG that you can
