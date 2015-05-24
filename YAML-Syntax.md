@@ -97,7 +97,8 @@ Each test can contain the following keys:
       ; Comments must start with ( or ; (TinyG treats ; as a comment)
   ```
 * `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
-  * For example `endCondition: { stat: $stat.stop }` is a very common endCondition to detect when motion has stopped or the command is complete 
+  * For example `endCondition: { stat: $stat.stop }` is a very common endCondition to detect when motion has stopped or the command is complete
+  * Another common endCondition is `endCondition: { rc: $rc.OK }` (See below for details) 
 * `endState` - This hash is compared against the rolling status reports once the `endCondition` has matched.
   * For example `endState: { posx: 20.5, posy: 1.25, posz: -4.000 }` can be used to test for that position
   * As a special exception, the key `rc` refers to the response code (aka Status Code) in the second position of the footer of the last `{r: ...}` response. A value of 0 is the `STAT_OK`.
