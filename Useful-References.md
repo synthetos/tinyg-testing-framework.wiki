@@ -1,4 +1,4 @@
-**OUTDATED** We changed from Mocha the Jasmine. This page needs updating
+**OUTDATED** We changed from Mocha to Jasmine, and from Brackets to Atom. This page needs updating
  
 Packages Used By the Tester
 * http://mochajs.org/
