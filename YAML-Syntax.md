@@ -1,6 +1,6 @@
 This page describes the YAML syntax used by the tester. This page documents conventions that are used across the various JavaScript files that make up the test framework.
 
-Recognize that different tests may use, extend, or ignore the syntax described here - in any way that's useful for that test. Please refer to the individual readme.md files in the /spec directory for the definitive syntax for a given test suite. Most should refer back to here, though.
+Recognize that different tests may use, extend, or ignore the syntax described here - in any way that's useful for that test. Please refer to the individual readme.md files in the /spec/... subdirectory for the definitive syntax for a given test suite. Most should refer back to here, though.
 
 ## Globals and Substitution
 
