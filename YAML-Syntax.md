@@ -130,10 +130,10 @@ Each test can contain the following keys:
       ; Care must be taken to indent all the gcode lines at the same or 
       ; deeper level in order for the yaml parser to keep them in one block.
   ```
-* `endCondition` 
-* `endState`
-* `manualPrompt`
-* `focus`
+* `endCondition` - see above
+* `endState` - see above
+* `manualPrompt` - see above
+* `focus` - see above
 
 ## YAML Pointers
 
