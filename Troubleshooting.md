@@ -16,7 +16,11 @@ events.js:72
 TinyGError:: SerialPort Error: [Error: Cannot open /dev/cu.usbmodemfa12241]
 ShopMac:tinyg-testing-framework home$ 
 ```
-Do in this order until it works: (1) disconnect from any other program that has grabbed the USB port, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
+Do in this order until it works: 
+1. disconnect from any other program that has grabbed the USB port, 
+1. physically disconnect and reconnect the USB port, 
+1. reset the TinyG, 
+1. reboot your system.
 
 ###Tests Time Out
 It's probably not getting a response from the board
