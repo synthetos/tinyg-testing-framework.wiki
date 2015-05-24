@@ -85,7 +85,7 @@ Suites can have the following tags:
     endCondition: { stat: 3 }
     endCondition: { stat: $stat.stop }
     ```
-  * `rc` may also be used as an endCondition. This refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches. Examples:
+  * `rc` may also be used as an endCondition. This refers to the response code ([status code](http://github.com/synthetos/tinyg/TinyG-Status-Codes)) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches. Examples:
 
     ```yaml
     endCondition: { rc: 0 }
@@ -130,28 +130,17 @@ Each test can contain the following keys:
       ; Care must be taken to indent all the gcode lines at the same or 
       ; deeper level in order for the yaml parser to keep them in one block.
   ```
-* `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
-  * For example `endCondition: { stat: $stat.stop }` is a very common endCondition to detect when motion has stopped or the command is complete
-  * Another common endCondition is `endCondition: { rc: $rc.OK }` 
-* `endState` - This hash is compared against the rolling status reports once the endCondition has matched.
-  * For example `endState: { posx: 20.5, posy: 1.25, posz: -4.000 }` can be used to test for that position
-  * As a special exception, the key `rc` refers to the response code (aka Status Code) in the second position of the footer of the last `{r: ...}` response. A value of 0 is the `STAT_OK`.
-  * All other keys are compared against the same keys of a rolling recording of all `{sr: {...}}` status reports.
-  * *All* provided keys must match values with the status report (or response code), or the test will fail.
-  * Values of the `endCondition` are not used for `endState`, so if you need a vlaue to be both an `endCondition` and matched in the `endState`, you must specify it in both.
-* `manualPrompt` - This will add a manual prompt after this test.
-  * The test provided as the value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to fail it and quit all further testing.
-  * If the value `true` is passed, then the name of this test will be used as the prompt.
-  * The manual test will be run regardless of whether the automatic test passed or not.
-* `focus` - If `true`, then only this test (and all other tests that have `focus: true`) will be executed.
-  * If not tests in the system have `focus` set to `true`, then all tests are run.
-  * The value `false` can be used, or the `focus` key can be absent. Both yield the same results.
+* `endCondition` 
+* `endState`
+* `manualPrompt`
+* `focus`
 
 ## YAML Pointers
 
-This section is not an attempt to completely explain YAML (See here (#### insert a good reference), but does highlight some things that are useful when creating and editing tests. 
+This section is not an attempt to explain YAML (See here (#### insert a good reference), but does highlight some things that are useful when creating and editing tests. 
 * Unlike JSON, YAML requires a space after the `:` Forgetting this space will cause the test file to fail.
 * YAML uses `#` for comments, and does not support block comments. TinyG supports `(`, `;`, and `%` for comments. So comment lines with # are for YAML lines and those others are for lines that are passed to the unit under test. This leads to text that look like this:
+
 ```
   gcodeDefaults: |    # initial values for gcode state
     G21 G94 G90 G91.1	; set initial Gcode state
@@ -164,7 +153,6 @@ This section is not an attempt to completely explain YAML (See here (#### insert
     G54	; select G54 coordinates
 ```
 
-
-## Reference
+## References
 
 * TinyG status codes: http://github.com/synthetos/tinyg/TinyG-Status-Codes
