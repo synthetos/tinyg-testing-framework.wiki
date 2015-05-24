@@ -69,7 +69,7 @@ Suites can have the following tags:
     ```
   * Care must be taken to *always* have at least `stat` in the status reports, and to not turn status reports off completely. If status reports are turned off, the `rc` key may be used in `endCondition` to terminate tests. Use with caution.
 
-* `timeout` - This is the same as the `timeout` value of the contained tests, and will be used as the default for all nested tests. This is in (possibly fractional) seconds.
+* `timeout` - This is the same as the `timeout` value of the contained tests, and will be used as the default for all nested tests. Timeout is in seconds, and may have a fractional part.
 * `endCondition` - This hash provides key->value pairs to match the rolling status reports. **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
   * As a special exception, the key `rc` refers to the response code in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
   * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
