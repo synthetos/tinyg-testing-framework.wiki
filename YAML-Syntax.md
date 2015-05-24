@@ -2,6 +2,12 @@ This page describes the YAML syntax used by the tester. This page documents conv
 
 Recognize that different tests may use, extend, or ignore the syntax described here - in any way that's useful for that test. Please refer to the individual readme.md files in the /spec/... subdirectory for the definitive syntax for a given test suite. Most should refer back to here, though.
 
+## Test Suites and Structure
+
+(#### Rob: Please confirm. I'm inferring here...)
+
+The root directory for tests is /spec. There can be one test specification in each leaf directory, consisting of a JavaScript file (ex: 001-arcs-spec.js) and a parent YAML file (ex: 001-arcTests.yml). The root JavaScript object for that test is `test`.
+
 ## Globals and Substitution
 
 In the top-level of each test suite will be a `variables` key that should be a hash of strings or hashes, and hashes can be nested to arbitrary depth. (Arrays are not currently supported.)
