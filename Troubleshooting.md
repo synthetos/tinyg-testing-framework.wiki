@@ -28,6 +28,7 @@ It's probably not getting a response from the board
 Do in this order until it works: 
 
 1. check your cables and power supplies
+1. get rid of any USB hubs in the path to the TinyG that you can
 1. try running the test again
 1. physically disconnect and reconnect the USB port
 1. reset the TinyG
