@@ -79,15 +79,17 @@ Suites can have the following tags:
   * This is the same as the `timeout` value of the contained tests, and will be used as the default for all nested tests. Timeout is in seconds, and may have a fractional part.
 
 * `endCondition`
-  * This hash provides key->value pairs to match the rolling status reports (`sr`). **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
+  * This hash provides key->value pairs to match the rolling status reports (`sr`). **Any** key provided that matches that same key of any status report will consider *each contained test* as "done". Examples:
 
     ```yaml
     endCondition: { stat: 3 }
+    endCondition: { stat: $stat.stop }
     ```
-  * `rc` may also be used as an endCondition. This refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
+  * `rc` may also be used as an endCondition. This refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches. Examples:
 
     ```yaml
     endCondition: { rc: 0 }
+    endCondition: { rc: $rc.OK }
     ```
   * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
   * Each test can *override* (but not add to) the specified `endCondition`.
