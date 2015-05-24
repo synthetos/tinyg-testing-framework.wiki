@@ -18,14 +18,20 @@ ShopMac:tinyg-testing-framework home$
 ```
 Do in this order until it works: 
 
-1. disconnect from any other program that has grabbed the USB port, 
-1. physically disconnect and reconnect the USB port, 
-1. reset the TinyG, 
-1. reboot your system.
+1. disconnect from any other program that has grabbed the USB port
+1. physically disconnect and reconnect the USB port
+1. reset the TinyG
+1. reboot your system
 
 ###Tests Time Out
 It's probably not getting a response from the board
-Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
+Do in this order until it works: 
+
+1. check your cables and power supplies
+1. try running the test again
+1. physically disconnect and reconnect the USB port
+1. reset the TinyG
+1. reboot your system
 
 ###Mac Kernel Panics (reboots)
 This has happened on v8 but rarely on v9. We blame the FTDI USB driver that can get unhappy sometimes. 
