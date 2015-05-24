@@ -1,6 +1,8 @@
 This page contains some common errors and what to d about them
 
-### Test Won't Start - errs out immediately with:
+### Test Won't Start
+Errs out immediately with:
+
 ```
 ShopMac:tinyg-testing-framework home$ jasmine
 
