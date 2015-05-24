@@ -32,7 +32,7 @@ If any object contains the key `include` followed by a file name it will load th
 
 As a special exception, if the top level of the referred-to file is an array, then the object will be *replaced* with the array from the file. There will *not* be a merge of the file contents and the included file. Further, if the container of the object with the `include` is an array, and the contents of the referred-to file is an array, then the the array *contents* will be spliced into the parent array in place of the object.
 
-(#### Some examples of how this is useful and used would be nice)
+(#### Some examples of how this is useful and used would be nice. You obviously put this in here for a reason.)
 
 ## Nested tests
 
