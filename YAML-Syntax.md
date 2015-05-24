@@ -4,7 +4,7 @@ Recognize that different tests may use, extend, or ignore the syntax described h
 
 ## Test Suites and Structure
 
-(#### Rob: Please confirm. I'm inferring here...)
+(#### Rob: Please confirm. I'm inferring here... Are there naming conventions?)
 
 The root directory for tests is /spec. There can be one test specification in each leaf directory, consisting of a JavaScript file (ex: 001-arcs-spec.js) and a parent YAML file (ex: 001-arcTests.yml). The root JavaScript object for that test is `test`.
 
