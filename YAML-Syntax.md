@@ -104,7 +104,7 @@ Suites can have the following tags:
 
 * `manualPrompt`
   * This will add a manual prompt after a test.
-  * The test provided as the value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to fail it and quit all further testing (Note: finalization is still performed #### verify).
+  * The text string provided as the manualPrompt value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to fail it and quit all further testing (Note: finalization is still performed #### verify).
   * If the value `true` is passed, then the name of this test will be used as the prompt.
   * The manual test will be run regardless of whether the automatic test passed or not.
 
