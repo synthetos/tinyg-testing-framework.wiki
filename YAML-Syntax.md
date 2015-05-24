@@ -90,11 +90,10 @@ Each test can contain the following keys:
   # Inside the test:
   - name: Example Test
     gcode: |
-      ; This is interpreted as gcode
+      ; This is interpreted as gcode (this line is read as a Gcode comment)
       g0 x0 y0 ; go to x0 y0
       ; Care must be taken to indent all the gcode lines at the same or 
       ; deeper level in order for the yaml parser to keep them in one block.
-      ; Comments must start with ( or ; (TinyG treats ; as a comment)
   ```
 * `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
   * For example `endCondition: { stat: $stat.stop }` is a very common endCondition to detect when motion has stopped or the command is complete
@@ -116,7 +115,7 @@ Each test can contain the following keys:
 ## YAML Pointers
 
 This section is not an attempt to completely explain YAML (See here (#### insert a good reference), but does highlight some things that are useful when creating and editing tests. 
-* Unlike JSON, YAML requires a space after the `:` Forgetting this space will case the test file to fail.
+* Unlike JSON, YAML requires a space after the `:` Forgetting this space will cause the test file to fail.
 * YAML uses `#` for comments, and does not support block comments. TinyG supports `(`, `;`, and `%` for comments. So comment lines with # are for YAML lines and those others are for lines that are passed to the unit under test. This leads to text that look like this:
 ```
   gcodeDefaults: |    # initial values for gcode state
