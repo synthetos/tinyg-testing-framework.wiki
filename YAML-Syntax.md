@@ -13,7 +13,7 @@ For example, if the yaml contains:
 ```yaml
 variables:
   timeout: 10
-  status:
+  stat:
     OK: 1
 
 test:
