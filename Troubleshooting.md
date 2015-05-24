@@ -20,5 +20,7 @@ Do in this order until it works: (1) disconnect from any other program that has 
 It's probably not getting a response from the board
 Do in this order until it works: (1) try running the test again, (2) physically disconnect and reconnect the USB port, (3) reset the TinyG, (4) reboot your system.
 
-- **Mac kernel panics** (reboots). Blame the FTDI USB driver that can get unhappy sometimes. Steps to recover: Reboot your system. Oh, wait, it did this for you.
-You probably have some other host connected to the TinyG, like Chilipeppr SPJS or Coolterm. Disconnect it and try again.
+###Mac Kernel Panics (reboots)
+This has happened on v8 but rarely on v9. We blame the FTDI USB driver that can get unhappy sometimes. 
+
+Steps to recover: Reboot your system. Oh, wait, it did this for you.
