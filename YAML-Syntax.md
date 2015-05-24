@@ -46,16 +46,22 @@ If a test contains the key `test` that is an array of objects, then it will be t
 
 The top-level suite has two special keys:
 
-* `precondition` - this is where the top-level `beforeEach`, `beforeAll`, `timeout`, etc keys that apply to all suites are found. This is different from other suites where these keys are found in the suite data itself. Otherwise all values are interpreted in the same manner.
-* `variables` - this is the dictionary that will be used for all variable substitutions throughout the file and all included files. This happens when the data is loaded.
+* `precondition`
+  * This is where the top-level `beforeEach`, `beforeAll`, `timeout`, etc keys that apply to all suites are found. This is different from other suites where these keys are found in the suite data itself. Otherwise all values are interpreted in the same manner.
+
+* `variables`
+  * this is the dictionary that will be used for all variable substitutions throughout the file and all included files. This happens when the data is loaded.
 
 Suites can have the following tags:
 
-* `beforeAll`, `beforeEach` - These are strings (possibly multi-line) that contains gcode that will be executed before all tests or before each test (respectively).
+* `beforeAll`, `beforeEach`
+  * These are strings (possibly multi-line) that contains gcode that will be executed before all tests or before each test (respectively).
   * `beforeAll` will be considered "done" when there have been as many `{r: ...}` responses as lines in the `beforeAll` string. This will *ignore* the response code (in the footer) and status reports!
   * `beforeEach` will be considered "done" when an `{sr: {stat: 3}}` is received.
   * [ ] TODO - Provide an `endCondition` mechanism the `beforeAll` and `beforeEach`.
-* `setValues`, `setValuesEach` - These arrays represent data to be converted to JSON and sent to the TinyG before all tests or before each test, respectively.
+
+* `setValues`, `setValuesEach`
+  * These arrays represent data to be converted to JSON and sent to the TinyG before all tests or before each test, respectively.
   * After each value is sent it will wait for *one* `{r: ... }` response. There will be no attempt to ensure that the response and the sent data match. The response code in the footer will be ignored.
   * For example, to configure the status reports, you can use:
 
@@ -69,15 +75,40 @@ Suites can have the following tags:
     ```
   * Care must be taken to *always* have at least `stat` in the status reports, and to not turn status reports off completely. If status reports are turned off, the `rc` key may be used in `endCondition` to terminate tests. Use with caution.
 
-* `timeout` - This is the same as the `timeout` value of the contained tests, and will be used as the default for all nested tests. Timeout is in seconds, and may have a fractional part.
-* `endCondition` - This hash provides key->value pairs to match the rolling status reports. **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
-  * As a special exception, the key `rc` refers to the response code in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
+* `timeout`
+  * This is the same as the `timeout` value of the contained tests, and will be used as the default for all nested tests. Timeout is in seconds, and may have a fractional part.
+
+* `endCondition`
+  * This hash provides key->value pairs to match the rolling status reports (`sr`). **Any** key provided that matches that same key of any status report will consider *each contained test* as "done".
+  * The response code in the JSON response footer may also be used as an endCondition. The key `rc` refers to the response code (status code) in the second position of the footer of a `{r: ...}` response. This will end the test on the *first* response that matches.
   * If no `endCondition` is specified, the `endCondition` of the parent suite (or parent of the parent, etc) will be used. If the parent suite didn't specify an `endCondition` then the default value will be used:
 
     ```yaml
     endCondition: { stat: 3 }
+    --or--
+    endCondition: { rc: 0 }
     ```
   * Each test can *override* (but not add to) the specified `endCondition`.
+  * All other endCondition (and endState) keys are compared against the same keys of a rolling recording of all `{sr: {...}}` status reports. (#### I'm not sure what this means or if my editing has destroyed the proper meaning)
+  * *All* provided endCondition (and endState) keys must match values with the status report (or response code), or the test will fail.
+
+* `endState`
+  * This hash is compared against the rolling status reports once the endCondition has matched. If the state is matched the test passes. If it is not matched the test fails.
+  * For example `endState: { posx: 20.5, posy: 1.25, posz: -4.000 }` can be used to test for that end position
+  * The `rc` key can also be used as an endState to match a specific response code. A value of 0 is `STAT_OK`.
+  * Values of the endCondition are not used for endState, so if you need a value to be both an `endCondition` and matched in the endState, you must specify it in both.
+
+* `manualPrompt`
+  * This will add a manual prompt after a test.
+  * The test provided as the value will be displayed, followed by `(y/n/q)`. The user can then type `y` to pass the test, `n` to fail it,  or `q` to fail it and quit all further testing (Note: finalization is still performed #### verify).
+  * If the value `true` is passed, then the name of this test will be used as the prompt.
+  * The manual test will be run regardless of whether the automatic test passed or not.
+
+* `focus`
+  * If `true`, then only this test (and all other tests that have `focus: true`) will be executed.
+  * If not tests in the system have `focus` set to `true`, then all tests are run.
+  * The value `false` can be used, or the `focus` key can be absent. Both yield the same results.
+  * This is useful for turning groups of tests on and off using substitutions.
 
 ## Tests
 
@@ -97,7 +128,7 @@ Each test can contain the following keys:
   ```
 * `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
   * For example `endCondition: { stat: $stat.stop }` is a very common endCondition to detect when motion has stopped or the command is complete
-  * Another common endCondition is `endCondition: { rc: $rc.OK }` (See below for details) 
+  * Another common endCondition is `endCondition: { rc: $rc.OK }` 
 * `endState` - This hash is compared against the rolling status reports once the endCondition has matched.
   * For example `endState: { posx: 20.5, posy: 1.25, posz: -4.000 }` can be used to test for that position
   * As a special exception, the key `rc` refers to the response code (aka Status Code) in the second position of the footer of the last `{r: ...}` response. A value of 0 is the `STAT_OK`.
