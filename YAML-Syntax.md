@@ -99,7 +99,7 @@ Each test can contain the following keys:
 * `endCondition` - This will *override* (but not add to) the specified `endCondition` for this suite.
   * For example `endCondition: { stat: $stat.stop }` is a very common endCondition to detect when motion has stopped or the command is complete
   * Another common endCondition is `endCondition: { rc: $rc.OK }` (See below for details) 
-* `endState` - This hash is compared against the rolling status reports once the `endCondition` has matched.
+* `endState` - This hash is compared against the rolling status reports once the endCondition has matched.
   * For example `endState: { posx: 20.5, posy: 1.25, posz: -4.000 }` can be used to test for that position
   * As a special exception, the key `rc` refers to the response code (aka Status Code) in the second position of the footer of the last `{r: ...}` response. A value of 0 is the `STAT_OK`.
   * All other keys are compared against the same keys of a rolling recording of all `{sr: {...}}` status reports.
@@ -113,6 +113,22 @@ Each test can contain the following keys:
   * If not tests in the system have `focus` set to `true`, then all tests are run.
   * The value `false` can be used, or the `focus` key can be absent. Both yield the same results.
 
+## YAML Pointers
+
+This section is not an attempt to completely explain YAML (See here (#### insert a good reference), but does highlight some things that are useful when creating and editing tests. 
+* Unlike JSON, YAML requires a space after the `:` Forgetting this space will case the test file to fail.
+* YAML uses `#` for comments, and does not support block comments. TinyG supports `(`, `;`, and `%` for comments. So comment lines with # are for YAML lines and those others are for lines that are passed to the unit under test. This leads to text that look like this:
+```
+  gcodeDefaults: |    # initial values for gcode state
+    G21 G94 G90 G91.1	; set initial Gcode state
+    G10 L2 P1 X0 Y0 Z0	; clear G54 offsets
+    G10 L2 P2 X0 Y0 Z0	; clear G55 offsets
+    G10 L2 P3 X0 Y0 Z0	; clear G56 offsets
+    G10 L2 P4 X0 Y0 Z0	; clear G57 offsets
+    G10 L2 P5 X0 Y0 Z0	; clear G58 offsets
+    G10 L2 P6 X0 Y0 Z0	; clear G59 offsets
+    G54	; select G54 coordinates
+```
 
 
 ## Reference
