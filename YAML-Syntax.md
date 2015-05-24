@@ -28,9 +28,11 @@ Similarly, the resulting javascript value for `test.endCondition.stat` will be `
 
 ## Including other files
 
-If any object contains the key `include` followed by a file name, it will load the contents of the file referred to, and overwrite the contents of the object with the contents of the file. Other keys that are not in the file, but are in the object, will remain in the resulting object. (IOW, the file and the object with the `include` are merged.
+If any object contains the key `include` followed by a file name it will load the contents of the file referred to and overwrite the contents of the parent object with the contents of the file. Other keys that are not in the file, but are in the object, will remain in the resulting object. (IOW, the file and the object with the `include` are merged and implement inheritance).
 
 As a special exception, if the top level of the referred-to file is an array, then the object will be *replaced* with the array from the file. There will *not* be a merge of the file contents and the included file. Further, if the container of the object with the `include` is an array, and the contents of the referred-to file is an array, then the the array *contents* will be spliced into the parent array in place of the object.
+
+(#### Some examples of how this is useful would be nice)
 
 ## Nested tests
 
