@@ -42,7 +42,7 @@ As a special exception, if the top level of the referred-to file is an array, th
 
 ## Nested tests
 
-If a test contains the key `test` that is an array of objects, then it will be treated as a "suite".
+If a test contains the key `test` that is an array of objects, then it will be treated as a "suite". (##### says `test` here, but `tests` in the .yml file)
 
 The top-level sute has two special keys:
 
