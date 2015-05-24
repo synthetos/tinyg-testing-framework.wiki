@@ -53,7 +53,7 @@ Suites can have the following tags:
 
 * `beforeAll`, `beforeEach` - These are strings (possibly multi-line) that contains gcode that will be executed before all tests or before each test (respectively).
   * `beforeAll` will be considered "done" when there have been as many `{r: ...}` responses as lines in the `beforeAll` string. This will *ignore* the response code (in the footer) and status reports!
-  * `beforeEach` will be considered "done" when an `{sr: {stat: 3}}` is recieved.
+  * `beforeEach` will be considered "done" when an `{sr: {stat: 3}}` is received.
   * [ ] TODO - Provide an `endCondition` mechanism the `beforeAll` and `beforeEach`.
 * `setValues`, `setValuesEach` - These arrays represent data to be converted to JSON and sent to the TinyG before all tests or before each test, respectively.
   * After each value is sent it will wait for *one* `{r: ... }` response. There will be no attempt to ensure that the response and the sent data match. The response code in the footer will be ignored.
